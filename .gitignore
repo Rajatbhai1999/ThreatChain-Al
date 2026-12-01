@@ -1,0 +1,32 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+# Empty scanner placeholders
+scanner/
+# Build files
+artifacts/
+cache/
+blockchain/artifacts/
+blockchain/cache/
+client/dist/
+# Empty Python AI-service placeholders
+ai-service/
+# Temporary files
+.DS_Store
+
+# Empty scanner placeholders
+scanner/

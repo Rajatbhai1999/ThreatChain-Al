@@ -1,0 +1,7 @@
+import React, { useState } from "react";
+function Settings() {
+  const [notifications, setNotifications] = useState(() => localStorage.getItem("scanNotifications") !== "false");
+  const updateNotifications = (enabled) => { setNotifications(enabled); localStorage.setItem("scanNotifications", String(enabled)); };
+  return <section className="settings-page"><div className="page-header"><div><h1>Settings</h1><p>Manage local workspace preferences and review connected services.</p></div></div><div className="settings-grid"><div className="settings-card"><span className="eyebrow">PREFERENCES</span><h2>Scan notifications</h2><p>Show in-app updates when scan state changes.</p><label className="toggle-row"><span>Notifications</span><input type="checkbox" checked={notifications} onChange={(event) => updateNotifications(event.target.checked)} /><span className="toggle" aria-hidden="true" /></label></div><div className="settings-card"><span className="eyebrow">LOCAL SERVICES</span><h2>Connection details</h2><dl className="service-list"><div><dt>API server</dt><dd>http://localhost:5000</dd></div><div><dt>Blockchain RPC</dt><dd>http://127.0.0.1:8545</dd></div><div><dt>AI engine</dt><dd>Ollama · qwen3:1.7b</dd></div><div><dt>Scanner</dt><dd>OWASP ZAP</dd></div></dl></div><div className="settings-card settings-note"><span className="eyebrow">SECURITY</span><h2>Configuration protection</h2><p>Credentials, database connections, and blockchain keys stay in server environment files and are not exposed in this browser.</p></div></div></section>;
+}
+export default Settings;
